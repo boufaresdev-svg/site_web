@@ -1,0 +1,96 @@
+/* Effets de hover */
+.hover-effect {
+    transition: all 0.3s ease;
+    transform: translateY(0);
+}
+.hover-effect:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+}
+
+/* Dégradé pour la hero section */
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #3a7bd5 0%, #00d2ff 100%);
+}
+
+/* Icônes dans les catégories */
+.icon-wrapper {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.icon-wrapper i {
+    font-size: 1.5rem;
+}
+
+/* Badges */
+.course-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: bold;
+}
+
+/* Pattern pour le CTA */
+.cta-pattern {
+    background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgdmlld0JveD0iMCAwIDYwIDYwIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PHBhdGggZD0iTTM2IDM0aDU2djFIMzZ6TTAgMzRoMjB2MUgwek0xNiAwaDF2NTZIMHptMjMgMHY1NkgzOHYtNTZ6TTU2IDB2NTZoMXYtNTZ6Ii8+PC9nPjwvZz48L3N2Zz4=');
+    opacity: 0.1;
+    width: 100%;
+    height: 100%;
+}
+
+/* Style de base du bouton */
+.btn-formation {
+  padding: 8px 16px;
+  border-radius: 30px;
+  background-color: #0d6efd;
+  color: #fff !important;
+  font-weight: 500;
+  transition: all 0.3s ease-in-out;
+  display: inline-block;
+}
+
+/* Effet de survol */
+.btn-formation:hover,
+.btn-formation:focus {
+  background-color: #0b5ed7;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(13, 110, 253, 0.3);
+  color: #fff;
+  text-decoration: none;
+}
+
+/* Animation sur l'icône */
+.btn-formation-content i {
+  transition: transform 0.3s ease;
+}
+
+.btn-formation:hover i {
+  transform: scale(1.2) rotate(-5deg);
+}
+
+#google_translate_element,
+.goog-te-gadget,
+.goog-te-gadget-simple,
+.goog-te-combo,
+.goog-te-gadget-icon {
+  display: none !important;
+}
+
+/* Cacher la bannière Google Translate */
+.goog-te-banner-frame.skiptranslate,
+.goog-te-banner-frame {
+  display: none !important;
+}
+body { top: 0 !important; }
+
+/* Cacher l’infobulle flottante Google */
+#goog-gt-tt,
+.VIpgJd-ZVi9od-ORHb-OEVmcd {
+  display: none !important;
+}

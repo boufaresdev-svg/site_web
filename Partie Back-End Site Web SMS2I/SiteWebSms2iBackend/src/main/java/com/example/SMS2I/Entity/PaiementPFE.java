@@ -1,0 +1,13 @@
+package com.example.SMS2I.Entity;
+
+public enum PaiementPFE {
+
+    CONTACTEZ_ADMINISTRATION_DE_SMS2I_POUR_EFFECTUER_LE_PAIEMENT ,
+
+    PAIEMENT_CONFIRMÉ_AVEC_SUCCÈS
+
+
+
+
+
+}

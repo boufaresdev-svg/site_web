@@ -1,0 +1,223 @@
+<div class="container py-5 d-flex justify-content-center">
+  <div class="w-100" style="max-width: 900px;">
+    <div class="form-container shadow rounded-4 overflow-hidden">
+
+      <!-- Header -->
+      <div class="form-header bg-primary text-white p-4">
+        <h2 class="mb-0"><i class="fas fa-graduation-cap me-2"></i>Demande de Formation </h2>
+        <p class="mt-2 opacity-75">Remplissez ce formulaire pour nous faire part de vos besoins</p>
+      </div>
+
+      <!-- Form Body -->
+      <div class="form-body p-4 bg-white">
+        <form [formGroup]="formationForm" (ngSubmit)="onSubmit()" novalidate>
+
+          <!-- Informations Personnelles -->
+          <div class="form-section mb-5">
+            <h3 class="form-section-title d-flex align-items-center mb-4 text-primary">
+              <span class="icon-circle bg-primary-soft me-3"><i class="fas fa-user-circle"></i></span>
+              Informations Personnelles
+            </h3>
+
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="nom" class="form-label fw-bold">Nom <span class="text-danger">*</span></label>
+                <input type="text" class="form-control form-control-lg" id="nom" placeholder="Votre nom" formControlName="nom"
+                       [class.is-invalid]="isInvalid('nom')">
+                <div class="invalid-feedback">Veuillez saisir votre nom.</div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="prenom" class="form-label fw-bold">Prénom <span class="text-danger">*</span></label>
+                <input type="text" class="form-control form-control-lg" id="prenom" placeholder="Votre prénom" formControlName="prenom"
+                       [class.is-invalid]="isInvalid('prenom')">
+                <div class="invalid-feedback">Veuillez saisir votre prénom.</div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="email" class="form-label fw-bold">Email <span class="text-danger">*</span></label>
+                <input type="email" class="form-control form-control-lg" id="email" placeholder="exemple@domaine.com" formControlName="email"
+                       [class.is-invalid]="isInvalid('email')">
+                <div class="invalid-feedback">Veuillez saisir une adresse email valide.</div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="telephone" class="form-label fw-bold">Téléphone</label>
+                <input type="tel" class="form-control form-control-lg" id="telephone" placeholder="+216" formControlName="telephone">
+              </div>
+            </div>
+          </div>
+
+          <!-- Type de Formation -->
+          <div class="form-section mb-5">
+            <h3 class="form-section-title d-flex align-items-center mb-4 text-primary">
+              <span class="icon-circle bg-primary-soft me-3"><i class="fas fa-chalkboard-teacher"></i></span>
+              Type de Formation
+            </h3>
+
+            <div class="radio-group">
+              <div class="form-check card-radio mb-3">
+                <input class="form-check-input" type="radio" id="inter" value="inter" formControlName="formationType">
+                <label class="form-check-label card p-3" for="inter">
+                  <span class="h5 d-block mb-2"><i class="fas fa-users me-2 text-primary"></i>Inter-entreprise</span>
+                  <span class="d-block text-muted">Formation ouverte à plusieurs organisations…</span>
+                </label>
+              </div>
+
+              <div class="form-check card-radio mb-3">
+                <input class="form-check-input" type="radio" id="intra" value="intra" formControlName="formationType">
+                <label class="form-check-label card p-3" for="intra">
+                  <span class="h5 d-block mb-2"><i class="fas fa-building me-2 text-primary"></i>Intra-entreprise</span>
+                  <span class="d-block text-muted">Formation dédiée exclusivement…</span>
+                </label>
+              </div>
+
+              <div class="form-check card-radio mb-3">
+                <input class="form-check-input" type="radio" id="universitaire" value="universitaire" formControlName="formationType">
+                <label class="form-check-label card p-3" for="universitaire">
+                  <span class="h5 d-block mb-2"><i class="fas fa-university me-2 text-primary"></i> Universitaire</span>
+                  <span class="d-block text-muted">Formation pour étudiants</span>
+                </label>
+              </div>
+
+              <div class="invalid-feedback d-block" *ngIf="isInvalid('formationType')">
+                Veuillez sélectionner un type de formation.
+              </div>
+            </div>
+          </div>
+
+          <!-- Détails de la Formation -->
+          <div class="form-section mb-5">
+            <h3 class="form-section-title d-flex align-items-center mb-4 text-primary">
+              <span class="icon-circle bg-primary-soft me-3"><i class="fas fa-book-open"></i></span>
+              Détails de la Formation
+            </h3>
+
+            <div class="mb-4">
+              <label for="titre" class="form-label fw-bold">Titre de la formation <span class="text-danger">*</span></label>
+              <input type="text" class="form-control form-control-lg" id="titre" placeholder="Ex : Initiation Web" formControlName="titre"
+                     [class.is-invalid]="isInvalid('titre')">
+              <div class="invalid-feedback">Veuillez indiquer le titre de la formation.</div>
+            </div>
+
+<!-- Formateur -->
+<div class="mb-4">
+  <label for="formateur" class="form-label fw-bold">Formateur <span class="text-danger">*</span></label>
+  <input type="text"
+         class="form-control form-control-lg"
+         id="formateur"
+         placeholder="Nom du formateur ou À définir"
+         formControlName="formateur"
+         [class.is-invalid]="isInvalid('formateur')">
+  <div class="invalid-feedback">Veuillez indiquer le nom du formateur.</div>
+</div>
+
+
+            <div class="mb-4">
+              <label for="theme" class="form-label fw-bold">Thème de la formation <span class="text-danger">*</span></label>
+              <select class="form-select form-select-lg" id="theme" formControlName="theme" [class.is-invalid]="isInvalid('theme')">
+                <option value="" disabled>Choisissez un thème</option>
+                <option value="Informatique">Informatique</option>
+                <option value="Informatique Industrielle">Informatique Industrielle</option>
+              </select>
+              <div class="invalid-feedback">Veuillez sélectionner un thème.</div>
+            </div>
+
+            <div class="mb-4">
+              <label for="description" class="form-label fw-bold">Description de vos besoins <span class="text-danger">*</span></label>
+              <textarea class="form-control form-control-lg" id="description" rows="5" formControlName="description"
+                        placeholder="Décrivez vos objectifs, le niveau des participants…" [class.is-invalid]="isInvalid('description')"></textarea>
+              <div class="invalid-feedback">Veuillez décrire vos besoins.</div>
+            </div>
+
+            <!-- Technologies -->
+<div class="mb-4">
+  <label for="technologie" class="form-label fw-bold">Technologies utilisées <span class="text-danger">*</span></label>
+  <input type="text"
+         class="form-control form-control-lg"
+         id="technologie"
+         placeholder="Ex: Angular, Spring Boot"
+         formControlName="technologie"
+         [class.is-invalid]="isInvalid('technologie')">
+  <div class="invalid-feedback">Veuillez indiquer les technologies utilisées.</div>
+</div>
+
+<!-- Durée -->
+<div class="mb-4">
+  <label for="duree" class="form-label fw-bold">Durée estimée de la formation <span class="text-danger">*</span></label>
+  <input type="text"
+         class="form-control form-control-lg"
+         id="duree"
+         placeholder="Ex: 3 jours, 20 heures"
+         formControlName="duree"
+         [class.is-invalid]="isInvalid('duree')">
+  <div class="invalid-feedback">Veuillez indiquer la durée de la formation.</div>
+</div>
+
+<!-- Certificat -->
+<div class="mb-4">
+  <label class="form-label fw-bold d-block mb-2">
+    <i class="fas fa-certificate text-primary me-2"></i>
+    Certificat délivré à la fin ? <span class="text-danger">*</span>
+  </label>
+
+  <div class="d-flex gap-4 flex-wrap">
+    <div class="form-check form-check-inline">
+      <input class="form-check-input"
+             type="radio"
+             id="certificatOui"
+             value="oui"
+             formControlName="certificat">
+      <label class="form-check-label" for="certificatOui">
+        <i class="fas fa-check-circle text-success me-1"></i> Oui, un certificat sera délivré
+      </label>
+    </div>
+
+    <div class="form-check form-check-inline">
+      <input class="form-check-input"
+             type="radio"
+             id="certificatNon"
+             value="non"
+             formControlName="certificat">
+      <label class="form-check-label" for="certificatNon">
+        <i class="fas fa-times-circle text-danger me-1"></i> Non, aucun certificat
+      </label>
+    </div>
+  </div>
+
+  <div class="invalid-feedback d-block mt-2" *ngIf="isInvalid('certificat')">
+    <i class="fas fa-exclamation-circle me-1"></i> Veuillez indiquer si un certificat est délivré.
+  </div>
+</div>
+
+
+            <div class="mb-4">
+              <label for="proposerPrix" class="form-label fw-bold">Proposer un prix (en TND)</label>
+              <input type="number" class="form-control form-control-lg" id="proposerPrix" placeholder="Ex : 500" formControlName="proposerPrix">
+              <div class="form-text">Optionnel : vous pouvez suggérer un budget.</div>
+            </div>
+
+<div class="mb-3">
+  <label for="participants" class="form-label fw-bold">Nombre approximatif de participants</label>
+  <input
+    type="text"
+    class="form-control form-control-lg"
+    id="participants"
+    placeholder="Ex: 10 personnes"
+    formControlName="participants"
+  />
+</div>
+          </div>
+
+          <!-- Submit -->
+          <div class="d-grid">
+            <button type="submit" class="btn btn-primary btn-lg py-3">
+              <i class="fas fa-paper-plane me-2"></i>Envoyer la demande
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

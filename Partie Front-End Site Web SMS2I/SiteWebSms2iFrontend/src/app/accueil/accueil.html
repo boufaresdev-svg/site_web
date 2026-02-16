@@ -1,0 +1,773 @@
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm fixed-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="/acceuil" aria-label="Accueil SMS2!">
+      <i class="fas fa-cogs me-1"></i> <span>SMS</span>2<span>!</span>
+    </a>
+
+    <!-- Toggle button -->
+    <button class="navbar-toggler" type="button" (click)="toggleSidebar()" aria-label="Toggle navigation">
+      <span *ngIf="isNavbarCollapsed" class="navbar-toggler-icon"></span>
+      <i *ngIf="!isNavbarCollapsed" class="bi bi-x-lg fs-3 text-white"></i>
+    </button>
+
+    <!-- Navbar links -->
+    <div class="collapse navbar-collapse" [ngClass]="{ 'show': !isNavbarCollapsed }" id="navbarNav">
+      <ul class="navbar-nav ms-auto align-items-center gap-2">
+        <li class="nav-item"><a class="nav-link" href="/acceuil">Accueil</a></li>
+        <li class="nav-item"><a class="nav-link" href="/service">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="/galerie">Galerie</a></li>
+        <li class="nav-item"><a class="nav-link" href="/espaceuniversitaire">Espace Universitaire</a></li>
+        <li class="nav-item"><a class="nav-link" href="/formation">Formation</a></li>
+        <li class="d-flex gap-2 ms-3">
+          <a href="/signin" class="btn btn-outline-light btn-sm">Se connecter</a>
+          <a href="/signup" class="btn btn-light text-dark btn-sm">S'inscrire</a>
+        </li>
+
+        <!-- Sélecteur de langue Google -->
+<li class="nav-item d-flex align-items-center">
+  <button id="translateToggle"
+          class="nav-link btn btn-link d-flex align-items-center gap-1 p-0"
+          type="button"
+          aria-haspopup="true"
+          [attr.aria-expanded]="isTranslateOpen"
+          (click)="toggleTranslate($event)">
+    <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="currentColor"
+         class="bi bi-translate" viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M4.545 6.714 4.11 8H3l1.862-5h1.284L8 8H6.833l-.435-1.286zm1.634-.736L5.5 3.956h-.049l-.679 2.022z"/>
+      <path d="M0 2a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v3h3a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-3H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h7a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1zm7.138 9.995q.289.451.63.846c-.748.575-1.673 1.001-2.768 1.292.178.217.451.635.555.867 1.125-.359 2.08-.844 2.886-1.494.777.665 1.739 1.165 2.93 1.472.133-.254.414-.673.629-.89-1.125-.253-2.057-.694-2.82-1.284.681-.747 1.222-1.651 1.621-2.757H14V8h-3v1.047h.765c-.318.844-.74 1.546-1.272 2.13a6 6 0 0 1-.415-.492 2 2 0 0 1-.94.31"/>
+    </svg>
+  </button>
+</li>
+
+<div id="gt-popover" class="gt-popover d-none" role="dialog" aria-modal="false" aria-label="Choisir la langue">
+  <div class="gt-arrow"></div>
+
+
+  <!-- Menu de langues (ton UI) -->
+<ul class="gt-menu list-unstyled mb-0 d-flex flex-wrap justify-content-center">
+  <li class="m-1">
+    <button type="button" class="btn btn-outline-primary btn-lang" (click)="chooseLang('fr')">
+      <span class="fi fi-fr me-2"></span> Français
+    </button>
+  </li>
+  <li class="m-1">
+    <button type="button" class="btn btn-outline-primary btn-lang" (click)="chooseLang('en')">
+      <span class="fi fi-gb me-2"></span> English
+    </button>
+  </li>
+<li class="m-1">
+  <button type="button" class="btn btn-outline-primary btn-lang" (click)="chooseLang('ar')">
+    <span class="fi fi-tn me-2"></span> العربية
+  </button>
+</li>
+  <li class="m-1">
+    <button type="button" class="btn btn-outline-primary btn-lang" (click)="chooseLang('es')">
+      <span class="fi fi-es me-2"></span> Español
+    </button>
+  </li>
+  <li class="m-1">
+    <button type="button" class="btn btn-outline-primary btn-lang" (click)="chooseLang('de')">
+      <span class="fi fi-de me-2"></span> Deutsch
+    </button>
+  </li>
+  <li class="m-1">
+    <button type="button" class="btn btn-outline-primary btn-lang" (click)="chooseLang('it')">
+      <span class="fi fi-it me-2"></span> Italiano
+    </button>
+  </li>
+  <li class="m-1">
+    <button type="button" class="btn btn-outline-primary btn-lang" (click)="chooseLang('pt')">
+      <span class="fi fi-pt me-2"></span> Português
+    </button>
+  </li>
+  <li class="m-1">
+    <button type="button" class="btn btn-outline-primary btn-lang" (click)="chooseLang('tr')">
+      <span class="fi fi-tr me-2"></span> Türkçe
+    </button>
+  </li>
+</ul>
+</div>
+
+</ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero-section" id="home">
+  <div class="floating-elements">
+    <div class="floating-element"><i class="fas fa-cog"></i></div>
+    <div class="floating-element"><i class="fas fa-robot"></i></div>
+    <div class="floating-element"><i class="fas fa-industry"></i></div>
+    <div class="floating-element"><i class="fas fa-microchip"></i></div>
+  </div>
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-7">
+        <div class="hero-content animate__animated animate__fadeInUp">
+          <h1 class="hero-title">BIENVENUE CHEZ <span>SMS2!</span></h1>
+          <p class="hero-subtitle">SMS2! offre des services complets d'automatisation et de maintenance pour optimiser vos processus industriels.</p>
+          <div class="d-flex gap-3">
+            <a href="#"
+               class="btn btn-primary d-inline-flex align-items-center gap-2 px-3 py-2 shadow-sm contact-btn"
+               role="button"
+               aria-label="Ouvrir le formulaire de contact"
+               data-bs-toggle="modal"
+               data-bs-target="#contactModal">
+              <i class="bi bi-envelope-fill"></i>
+              <span>Contactez-nous</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services Section -->
+<section class="services-section py-5" id="services">
+  <div class="container">
+    <div class="text-center mb-5 animate__animated animate__fadeIn">
+      <h2 class="section-title">Nos Services</h2>
+      <p class="section-subtitle">Des solutions complètes pour vos besoins industriels</p>
+    </div>
+
+    <div class="row g-4">
+      <!-- Service 1 -->
+      <div class="col-md-6 col-lg-4 animate__animated animate__fadeInUp" data-wow-delay="0.1s">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-robot"></i></div>
+          <h3>Integration des systèmes</h3>
+          <p>SMS2I assure l'intégration de plusieurs solutions dans les différents domaines industriels : armoires électriques, câblage, réseaux électriques, implémentation de solutions complètes.</p>
+        </div>
+      </div>
+
+      <!-- Service 2 -->
+      <div class="col-md-6 col-lg-4 animate__animated animate__fadeInUp" data-wow-delay="0.2s">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-desktop"></i></div>
+          <h3>Automatisme et Engineering Industriel</h3>
+          <p>Automatisme, contrôle et instrumentation électrique, gestion des processus et réseaux industriels intelligents.</p>
+        </div>
+      </div>
+
+      <!-- Service 3 -->
+      <div class="col-md-6 col-lg-4 animate__animated animate__fadeInUp" data-wow-delay="0.3s">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-tools"></i></div>
+          <h3>Construction Mécanique</h3>
+          <p>Conception et Fabrication complète des pièces de rechange mécanique spéciales en interne (Usinage , Ajustage , Montage).</p>
+        </div>
+      </div>
+
+      <!-- Service 4 -->
+      <div class="col-md-6 col-lg-4 animate__animated animate__fadeInUp" data-wow-delay="0.4s">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-microchip"></i></div>
+          <h3>Instrumentation Industrielle</h3>
+          <p>Installation, calibration et supervision d'instruments de mesure pour vos processus de production.</p>
+        </div>
+      </div>
+
+      <!-- Service 5 -->
+      <div class="col-md-6 col-lg-4 animate__animated animate__fadeInUp" data-wow-delay="0.5s">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+          <h3>Formation Industrielle</h3>
+          <p>Formations certifiantes pour vos équipes en automatisme, supervision industrielle et nouvelles technologies.</p>
+        </div>
+      </div>
+
+      <!-- Service 6 -->
+      <div class="col-md-6 col-lg-4 animate__animated animate__fadeInUp" data-wow-delay="0.6s">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-headset"></i></div>
+          <h3>Supports clients de haute qualité</h3>
+          <p>Assistance proactive et support technique pour garantir la disponibilité et la performance de vos systèmes.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Slider Section -->
+<section class="slider-section py-5 bg-light" id="slider">
+  <div class="container">
+    <div class="text-center mb-4 animate__animated animate__fadeIn">
+      <h2 class="section-title mb-0">Nos Partenaires</h2>
+        <p class="section-subtitle"> Ils nous accordent leur confiance </p>
+
+    </div>
+
+    <div class="logo-slider position-relative rounded-3 shadow-sm">
+      <div class="logo-track d-flex align-items-center">
+        <!-- Série 1 -->
+        <img src="assets/delice.png"    class="logo-item" alt="Delice"     loading="lazy" />
+        <img src="assets/vitaliat.png"  class="logo-item" alt="Vitaliat"   loading="lazy" />
+        <img src="assets/copag.png"     class="logo-item" alt="Copag"      loading="lazy" />
+        <img src="assets/gipa.png"      class="logo-item" alt="Gipa"       loading="lazy" />
+        <img src="assets/natilait.png"  class="logo-item" alt="Natilaït"   loading="lazy" />
+        <img src="assets/Aveva.png"     class="logo-item" alt="Aveva"      loading="lazy" />
+        <img src="assets/tetrapak.png"  class="logo-item" alt="Tetrapak"   loading="lazy" />
+        <img src="assets/stip.png"  class="logo-item" alt="Stip"   loading="lazy" />
+        <img src="assets/lepidor.png"  class="logo-item" alt="Lepidor"   loading="lazy" />
+        <img src="assets/gsmgias.png"  class="logo-item" alt="GSM GIAS"   loading="lazy" />
+        <img src="assets/pierre.png"  class="logo-item" alt="Pierre"   loading="lazy" />
+        <img src="assets/sonede.png"  class="logo-item" alt="Sonede"   loading="lazy" />
+        <img src="assets/warda.png"  class="logo-item" alt="Warda"   loading="lazy" />
+
+
+        <!-- Série 2 (duplication pour boucle infinie) -->
+        <img src="assets/delice.png"    class="logo-item" alt="Delice"     loading="lazy" />
+        <img src="assets/vitaliat.png"  class="logo-item" alt="Vitaliat"   loading="lazy" />
+        <img src="assets/copag.png"     class="logo-item" alt="Copag"      loading="lazy" />
+        <img src="assets/gipa.png"      class="logo-item" alt="Gipa"       loading="lazy" />
+        <img src="assets/natilait.png"  class="logo-item" alt="Natilaït"   loading="lazy" />
+        <img src="assets/Aveva.png"     class="logo-item" alt="Aveva"      loading="lazy" />
+        <img src="assets/tetrapak.png"  class="logo-item" alt="Tetrapak"   loading="lazy" />
+        <img src="assets/stip.png"  class="logo-item" alt="Stip"   loading="lazy" />
+        <img src="assets/lepidor.png"  class="logo-item" alt="Lepidor"   loading="lazy" />
+        <img src="assets/gsmgias.png"  class="logo-item" alt="GSM GIAS"   loading="lazy" />
+        <img src="assets/pierre.png"  class="logo-item" alt="Pierre"   loading="lazy" />
+        <img src="assets/sonede.png"  class="logo-item" alt="Sonede"   loading="lazy" />
+        <img src="assets/warda.png"  class="logo-item" alt="Warda"   loading="lazy" />
+
+        
+
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About Section -->
+<section class="about-section py-5" id="about">
+  <div class="container">
+    <div class="text-center mb-5 animate__animated animate__fadeIn">
+      <h2 class="section-title">À propos de <span>SMS2I</span></h2>
+      <p class="section-subtitle">Votre partenaire de confiance pour l'automatisation et la maintenance industrielle</p>
+    </div>
+    <div class="row align-items-center g-4">
+      <!-- Carte Google à gauche -->
+      <div class="col-lg-6 animate__animated animate__fadeInLeft">
+        <div class="ratio ratio-4x3 rounded shadow-sm">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d1343.6404891536794!2d10.561611!3d35.728208!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sfr!2stn!4v1700000000000!5m2!1sfr!2stn"
+            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+
+      <!-- Texte à droite -->
+      <div class="col-lg-6 animate__animated animate__fadeInRight">
+        <div class="about-content">
+          <p><strong>SMS2I</strong> (Services et Maintenance des Systèmes Informatiques et Industriels) a vu le jour en mai 2008, portée par l'expertise de plusieurs enseignants universitaires. Depuis, nous nous engageons à fournir des solutions sur mesure pour optimiser vos processus industriels.</p>
+          <p>Basés à la zone industrielle de Messaadine (Immeuble Néodeme, Sousse), nous sommes reconnus pour notre rigueur, la qualité de nos interventions et notre capacité à innover en partenariat avec les plus grands (Siemens, Endress+Hauser, etc.).</p>
+          <button class="btn btn-story mt-3" data-bs-toggle="modal" data-bs-target="#histoireModal">
+            📖 Notre histoire <i class="fas fa-arrow-right ms-2"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section py-5 bg-light" id="features">
+  <div class="container">
+    <div class="text-center mb-5 animate__animated animate__fadeIn">
+      <h2 class="section-title">Pourquoi choisir SMS2I ?</h2>
+      <p class="section-subtitle">Notre expertise fait la différence</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4 animate__animated animate__fadeInUp" data-wow-delay="0.1s">
+        <div class="feature-box">
+          <div class="feature-icon"><i class="fas fa-certificate"></i></div>
+          <h3>Partenaire Siemens</h3>
+          <p>Intégrateur officiel de SIEMENS SA depuis 2010 et bientôt Solution Partner en Automatisme.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 animate__animated animate__fadeInUp" data-wow-delay="0.2s">
+        <div class="feature-box">
+          <div class="feature-icon"><i class="fas fa-users"></i></div>
+          <h3>Équipe qualifiée</h3>
+          <p>Une équipe d'experts en électrique, électronique, mécanique, automatisme et informatique industriel.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 animate__animated animate__fadeInUp" data-wow-delay="0.3s">
+        <div class="feature-box">
+          <div class="feature-icon"><i class="fas fa-globe"></i></div>
+          <h3>Portée internationale</h3>
+          <p>Collaboration avec des fournisseurs de solutions industrielles en Afrique.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 animate__animated animate__fadeInUp" data-wow-delay="0.4s">
+        <div class="feature-box">
+          <div class="feature-icon"><i class="fas fa-medal"></i></div>
+          <h3>Qualité certifiée</h3>
+          <p>Processus qualité rigoureux selon les normes internationales en vigueur.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 animate__animated animate__fadeInUp" data-wow-delay="0.5s">
+        <div class="feature-box">
+          <div class="feature-icon"><i class="fas fa-lightbulb"></i></div>
+          <h3>Solutions innovantes</h3>
+          <p>Approche créative et solutions sur mesure pour répondre à vos défis industriels.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 animate__animated animate__fadeInUp" data-wow-delay="0.6s">
+        <div class="feature-box">
+          <div class="feature-icon"><i class="fas fa-clock"></i></div>
+          <h3>Support 24/7</h3>
+          <p>Assistance technique disponible 24 heures sur 24 pour vos urgences industrielles.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Modal -->
+<div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <form [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+        <div class="modal-header">
+          <h5 class="modal-title" id="contactModalLabel">Contactez-nous</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+        </div>
+
+        <div class="modal-body">
+          <div class="row g-3">
+            <!-- Nom -->
+            <div class="col-md-6">
+              <div class="form-floating">
+                <input type="text" class="form-control" id="contact-name" formControlName="name" placeholder="Votre nom">
+                <label for="contact-name">Votre nom *</label>
+              </div>
+              <div *ngIf="contactForm.get('name')?.invalid && contactForm.get('name')?.touched" class="text-danger mt-1">
+                Le nom est requis.
+              </div>
+            </div>
+
+            <!-- Email -->
+            <div class="col-md-6">
+              <div class="form-floating">
+                <input type="email" class="form-control" id="contact-email" formControlName="email" placeholder="Votre email">
+                <label for="contact-email">Votre email *</label>
+              </div>
+              <div *ngIf="contactForm.get('email')?.invalid && contactForm.get('email')?.touched" class="text-danger mt-1">
+                <div *ngIf="contactForm.get('email')?.errors?.['required']">L'email est requis.</div>
+                <div *ngIf="contactForm.get('email')?.errors?.['email']">Format d'email invalide.</div>
+              </div>
+            </div>
+
+            <!-- Téléphone -->
+            <div class="col-md-6">
+              <div class="form-floating">
+                <input type="tel" class="form-control" id="contact-phone" formControlName="phone" placeholder="Votre téléphone">
+                <label for="contact-phone">Votre téléphone</label>
+              </div>
+            </div>
+
+            <!-- Sujet -->
+            <div class="col-md-6">
+              <div class="form-floating">
+                <select class="form-select" id="contact-subject" formControlName="subject">
+                  <option value="" disabled selected>Sélectionnez un sujet</option>
+                  <option value="Demande de devis">Demande de devis</option>
+                  <option value="Support technique">Support technique</option>
+                  <option value="Information sur les formations">Information sur les formations</option>
+                  <option value="Autre demande">Autre demande</option>
+                </select>
+                <label for="contact-subject">Sujet *</label>
+              </div>
+              <div *ngIf="contactForm.get('subject')?.invalid && contactForm.get('subject')?.touched" class="text-danger mt-1">
+                Le sujet est requis.
+              </div>
+            </div>
+
+            <!-- Message -->
+            <div class="col-12">
+              <div class="form-floating">
+                <textarea class="form-control" id="contact-message" formControlName="message" style="height: 150px" placeholder="Votre message"></textarea>
+                <label for="contact-message">Votre message *</label>
+              </div>
+              <div *ngIf="contactForm.get('message')?.invalid && contactForm.get('message')?.touched" class="text-danger mt-1">
+                Le message est requis.
+              </div>
+            </div>
+
+            <!-- Consentement -->
+            <div class="col-12">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="contact-consent" formControlName="consent">
+                <label class="form-check-label" for="contact-consent">
+                  J'autorise SMS2I à utiliser mes informations pour répondre à ma demande.
+                </label>
+              </div>
+              <div *ngIf="contactForm.get('consent')?.invalid && contactForm.get('consent')?.touched" class="text-danger mt-1">
+                Vous devez accepter la politique de confidentialité.
+              </div>
+            </div>
+
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-primary" [disabled]="contactForm.invalid">
+            <i class="fas fa-paper-plane me-2"></i>Envoyer le message
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ❗ Modal d'alerte si l'email est déjà utilisé -->
+<div class="modal fade" id="emailExistsModal" tabindex="-1" aria-labelledby="emailExistsLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-danger">
+      <div class="modal-header bg-danger text-white">
+        <h5 class="modal-title" id="emailExistsLabel">Adresse email déjà utilisée</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fermer"></button>
+      </div>
+      <div class="modal-body text-center">
+        Cette adresse email est déjà enregistrée dans notre système. Veuillez utiliser une autre adresse.
+      </div>
+      <div class="modal-footer justify-content-center">
+        <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Fermer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Gallery Section -->
+<section class="gallery-section py-5" id="gallery">
+  <div class="container">
+    <div class="text-center mb-5 animate__animated animate__fadeIn">
+      <h2 class="section-title">Nos Projets</h2>
+      <p class="section-subtitle">Découvrez nos réalisations industrielles</p>
+    </div>
+
+    <div class="row g-4">
+      <div
+        *ngFor="let projet of projets; let i = index"
+        class="col-md-6 col-lg-4 d-flex animate__animated animate__fadeInUp"
+        [attr.data-wow-delay]="(i + 1) * 0.1 + 's'">
+        <div class="project-card h-100 d-flex flex-column">
+          <div class="project-image position-relative">
+            <img [src]="projet.imageUrl" [alt]="projet.title" class="img-fluid" />
+            <div class="project-overlay">
+              <a class="project-btn" data-bs-toggle="modal" [attr.data-bs-target]="'#projectModal' + projet.id" aria-label="Voir le projet">
+                <i class="fas fa-search-plus"></i>
+              </a>
+            </div>
+          </div>
+          <div class="project-info mt-auto">
+            <h3 class="project-title">{{ projet.title }}</h3>
+            <p class="project-desc">{{ projet.description }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- Modals par projet -->
+    <ng-container *ngFor="let projet of projets">
+      <div class="modal fade" [id]="'projectModal' + projet.id" tabindex="-1" [attr.aria-labelledby]="'projectModalLabel' + projet.id" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" [id]="'projectModalLabel' + projet.id">{{ projet.title }}</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+            </div>
+            <div class="modal-body">
+              <img [src]="projet.imageUrl" class="img-fluid mb-3" [alt]="projet.title" />
+              <p><strong>Description :</strong> {{ projet.description }}</p>
+              <p><strong>Durée :</strong> {{ projet.duree }}</p>
+              <p><strong>Client :</strong> {{ projet.client }}</p>
+              <p><strong>Technologie :</strong> {{ projet.technologie }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+</section>
+
+
+<!-- Testimonials / Avis Section -->
+<section class="testimonials-section py-5 bg-light position-relative" id="avis">
+  <div class="container position-relative z-1">
+    <div class="text-center mb-5 animate__animated animate__fadeIn">
+      <h2 class="section-title display-5 fw-bold mb-2 text-gradient-primary"> AVIS </h2>
+      <p class="section-subtitle lead text-muted mb-4">Découvrez les témoignages de nos clients et partenaires</p>
+
+      <button class="btn btn-primary px-4 py-2 rounded-pill shadow-sm lift-sm" data-bs-toggle="modal" data-bs-target="#avisModal">
+        <i class="bi bi-chat-dots me-2"></i> Laisser un avis
+      </button>
+    </div>
+
+    <!-- Liste des avis -->
+    <div class="row g-4 justify-content-center" *ngIf="avis?.length">
+      <div class="col-md-6 col-lg-4 d-flex animate__animated animate__fadeInUp" 
+           *ngFor="let t of avis; let i = index"
+           [style.animation-delay]="(i * 0.1) + 's'">
+        <article class="testimonial-card card border-0 shadow-sm h-100 w-100 overflow-hidden hover-lift">
+          <div class="card-body p-4 d-flex flex-column">
+            <div class="d-flex align-items-start gap-3 mb-3">
+              <!-- Avatar -->
+              <div class="avatar position-relative">
+                <ng-container *ngIf="t.avatarUrl; else initials">
+                  <img [src]="t.avatarUrl"
+                       alt="{{t.firstName}} {{t.lastName}}"
+                       class="avatar-img rounded-circle object-fit-cover border border-2 border-white shadow-sm">
+                </ng-container>
+                <ng-template #initials>
+                  <div class="avatar-initials rounded-circle d-flex align-items-center justify-content-center bg-gradient-primary text-white fw-bold">
+                    {{ ((t.firstName && t.firstName.length>0) ? t.firstName[0] : '').toUpperCase() }}{{ ((t.lastName && t.lastName.length>0) ? t.lastName[0] : '').toUpperCase() }}
+                  </div>
+                </ng-template>
+                <div class="position-absolute bottom-0 end-0 bg-white rounded-circle p-1 shadow-sm">
+                  <i class="bi bi-patch-check-fill text-primary"></i>
+                </div>
+              </div>
+
+              <div class="flex-grow-1">
+                <h3 class="h5 mb-1 fw-semibold">{{ t.firstName }} {{ t.lastName }}</h3>
+                <p class="text-muted small mb-0">
+                  <span class="d-inline-flex align-items-center"><i class="bi bi-briefcase me-1"></i>{{ t.role }}</span>
+                  <span class="text-body-secondary mx-2">•</span>
+                  <span class="d-inline-flex align-items-center"><i class="bi bi-building me-1"></i>{{ t.company }}</span>
+                </p>
+              </div>
+            </div>
+
+            <p class="testimonial-text mt-auto mb-0 position-relative ps-3">
+              <i class="bi bi-quote text-primary opacity-25 position-absolute start-0 top-0 fs-1"></i>
+              {{ t.review }}
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Modal Ajouter un avis -->
+<div class="modal fade" id="avisModal" tabindex="-1" aria-labelledby="avisModalLabel" aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content border-0 rounded-4 overflow-hidden shadow-lg">
+      <form [formGroup]="avisForm" (ngSubmit)="submitAvis()" autocomplete="off">
+        
+        <!-- Header -->
+        <div class="modal-header bg-gradient-primary text-white border-0 py-3">
+          <h5 class="modal-title d-flex align-items-center gap-2" id="avisModalLabel">
+            <i class="bi bi-chat-dots-fill"></i> Ajouter un avis
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fermer"></button>
+        </div>
+
+        <!-- Body -->
+        <div class="modal-body p-4">
+          <div class="row g-3">
+
+            <!-- Prénom -->
+            <div class="col-md-6">
+              <label class="form-label fw-semibold" for="firstName">Prénom <span class="text-danger">*</span></label>
+              <input id="firstName" type="text" class="form-control form-control-lg"
+                     formControlName="firstName" aria-required="true" autocomplete="given-name"
+                     [ngClass]="{'is-invalid': avisForm.get('firstName')?.invalid && (avisForm.get('firstName')?.touched || avisForm.get('firstName')?.dirty)}">
+              <div *ngIf="avisForm.get('firstName')?.invalid && (avisForm.get('firstName')?.touched || avisForm.get('firstName')?.dirty)" 
+                   class="invalid-feedback d-flex align-items-center gap-1">
+                <i class="bi bi-exclamation-circle"></i> Prénom requis
+              </div>
+            </div>
+
+            <!-- Nom -->
+            <div class="col-md-6">
+              <label class="form-label fw-semibold" for="lastName">Nom <span class="text-danger">*</span></label>
+              <input id="lastName" type="text" class="form-control form-control-lg"
+                     formControlName="lastName" aria-required="true" autocomplete="family-name"
+                     [ngClass]="{'is-invalid': avisForm.get('lastName')?.invalid && (avisForm.get('lastName')?.touched || avisForm.get('lastName')?.dirty)}">
+              <div *ngIf="avisForm.get('lastName')?.invalid && (avisForm.get('lastName')?.touched || avisForm.get('lastName')?.dirty)" 
+                   class="invalid-feedback d-flex align-items-center gap-1">
+                <i class="bi bi-exclamation-circle"></i> Nom requis
+              </div>
+            </div>
+
+            <!-- Poste -->
+            <div class="col-md-6">
+              <label class="form-label fw-semibold" for="role">Poste <span class="text-danger">*</span></label>
+              <input id="role" type="text" class="form-control form-control-lg"
+                     formControlName="role" aria-required="true"
+                     [ngClass]="{'is-invalid': avisForm.get('role')?.invalid && (avisForm.get('role')?.touched || avisForm.get('role')?.dirty)}">
+              <div *ngIf="avisForm.get('role')?.invalid && (avisForm.get('role')?.touched || avisForm.get('role')?.dirty)" 
+                   class="invalid-feedback d-flex align-items-center gap-1">
+                <i class="bi bi-exclamation-circle"></i> Poste requis
+              </div>
+            </div>
+
+            <!-- Société -->
+            <div class="col-md-6">
+              <label class="form-label fw-semibold" for="company">Société <span class="text-danger">*</span></label>
+              <input id="company" type="text" class="form-control form-control-lg"
+                     formControlName="company" aria-required="true"
+                     [ngClass]="{'is-invalid': avisForm.get('company')?.invalid && (avisForm.get('company')?.touched || avisForm.get('company')?.dirty)}">
+              <div *ngIf="avisForm.get('company')?.invalid && (avisForm.get('company')?.touched || avisForm.get('company')?.dirty)" 
+                   class="invalid-feedback d-flex align-items-center gap-1">
+                <i class="bi bi-exclamation-circle"></i> Société requise
+              </div>
+            </div>
+
+            <!-- Email -->
+            <div class="col-12">
+              <label class="form-label fw-semibold" for="email">Email <span class="text-danger">*</span></label>
+              <input id="email" type="email" class="form-control form-control-lg"
+                     formControlName="email" aria-required="true" autocomplete="email"
+                     [ngClass]="{'is-invalid': avisForm.get('email')?.invalid && (avisForm.get('email')?.touched || avisForm.get('email')?.dirty)}">
+              <div *ngIf="avisForm.get('email')?.invalid && (avisForm.get('email')?.touched || avisForm.get('email')?.dirty)" 
+                   class="invalid-feedback d-flex align-items-center gap-1">
+                <i class="bi bi-exclamation-circle"></i> Email valide requis
+              </div>
+            </div>
+
+            <!-- Avis -->
+            <div class="col-12">
+              <label class="form-label fw-semibold" for="review">Votre avis <span class="text-danger">*</span></label>
+              <textarea id="review" rows="4" class="form-control form-control-lg"
+                        formControlName="review" aria-required="true"
+                        [ngClass]="{'is-invalid': avisForm.get('review')?.invalid && (avisForm.get('review')?.touched || avisForm.get('review')?.dirty)}"></textarea>
+              <div *ngIf="avisForm.get('review')?.invalid && (avisForm.get('review')?.touched || avisForm.get('review')?.dirty)" 
+                   class="invalid-feedback d-flex align-items-center gap-1">
+                <i class="bi bi-exclamation-circle"></i> Avis requis
+              </div>
+            </div>
+
+            <!-- Fichier -->
+            <div class="col-12">
+              <label class="form-label fw-semibold" for="file">Photo personnelle</label>
+              <input id="file" type="file" class="form-control form-control-lg" 
+                     (change)="onAvisFileChange($event)" accept="image/*">
+              <div class="form-text">Formats acceptés : JPG, PNG, WebP</div>
+
+              <div *ngIf="imagePreview" class="mt-3 text-center">
+                <img [src]="imagePreview" alt="Prévisualisation" 
+                     class="img-thumbnail rounded-4 preview-img border-dashed shadow-sm">
+              </div>
+            </div>
+          </div>
+
+          <!-- Messages généraux -->
+          <div *ngIf="modalError" class="alert alert-danger mt-4 d-flex align-items-center gap-2">
+            <i class="bi bi-exclamation-triangle-fill"></i>
+            <div>{{ modalError }}</div>
+          </div>
+          <div *ngIf="modalSuccess" class="alert alert-success mt-4 d-flex align-items-center gap-2">
+            <i class="bi bi-check-circle-fill"></i>
+            <div>{{ modalSuccess }}</div>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="modal-footer border-0 bg-light py-3 px-4">
+          <button type="button" class="btn btn-outline-secondary rounded-pill px-4" data-bs-dismiss="modal">
+            Annuler
+          </button>
+          <button type="submit" class="btn btn-primary rounded-pill px-4 lift-sm" [disabled]="avisForm.invalid || saving">
+            <span *ngIf="!saving" class="d-inline-flex align-items-center gap-2">
+              <i class="bi bi-send-fill"></i> Envoyer
+            </span>
+            <span *ngIf="saving" class="d-inline-flex align-items-center gap-2">
+              <i class="bi bi-arrow-repeat spin"></i> Envoi...
+            </span>
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- Modal Notre Histoire -->
+<div class="modal fade" id="histoireModal" tabindex="-1" aria-labelledby="histoireModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title" id="histoireModalLabel">Notre Histoire – Groupe SMS2I</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fermer"></button>
+      </div>
+
+      <div class="modal-body">
+        <p><strong>SMS2I</strong>, acronyme de <em>Services et Maintenance des Systèmes Informatiques et Industriels</em>, a été fondée en mai 2008 par un groupe d’enseignants universitaires passionnés. Leur ambition : offrir aux entreprises tunisiennes des solutions fiables en automatisation, supervision et maintenance industrielle.</p>
+        <p>Implantée à la zone industrielle de Messaadine (Immeuble Néodeme – Sousse), l’entreprise a su se distinguer par son sérieux, la qualité de ses interventions et sa capacité à innover, en s’appuyant sur des compétences pluridisciplinaires (électricité, électronique, mécanique, automatisme, informatique industrielle).</p>
+        <p>En 2010, SMS2I devient intégrateur officiel de <strong>SIEMENS SA</strong> et aspire à obtenir prochainement le statut de <em>Solution Partner</em> dans le domaine de l’automatisme industriel.</p>
+        <p>Grâce à cette reconnaissance, la société a su nouer des partenariats avec de grands acteurs internationaux tels que <strong>PCM France</strong> et <strong>IPI Italie</strong>.</p>
+
+        <hr class="my-4">
+
+        <div class="text-center">
+          <h6 class="mb-3 text-uppercase fw-bold">Architecture du Groupe SMS2I</h6>
+          <img src="assets/sms2iimage.png" alt="Architecture du Groupe SMS2I" class="img-fluid rounded shadow-sm border" style="max-height: 75vh; object-fit: contain;">
+          <small class="d-block text-muted mt-2 fst-italic">Structure des entités locales et internationales</small>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Footer -->
+<footer class="bg-dark text-light pt-5 pb-4 mt-5 shadow-lg">
+  <div class="container">
+    <div class="row">
+      <!-- Logo et description -->
+      <div class="col-md-4 mb-4">
+        <h5 class="fw-bold text-uppercase mb-3"><i class="fas fa-cogs me-2"></i>SMS2I</h5>
+        <p>SMS2I est votre partenaire de confiance dans l'automatisation industrielle, la formation technique, et les services de maintenance sur mesure.</p>
+        <div class="d-flex gap-2">
+          <a href="https://www.facebook.com/people/SMS2i/100067593331912/" class="text-light fs-5"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://fr.linkedin.com/company/sms2i" class="text-light fs-5"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="text-light fs-5"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <!-- Liens rapides -->
+      <div class="col-md-4 mb-4">
+        <h6 class="text-uppercase fw-bold mb-3">Navigation</h6>
+        <ul class="list-unstyled">
+          <li><a href="/acceuil" class="text-light text-decoration-none">Accueil</a></li>
+          <li><a href="/service" class="text-light text-decoration-none">Services</a></li>
+          <li><a href="/galerie" class="text-light text-decoration-none">Galerie</a></li>
+          <li><a href="/formation" class="text-light text-decoration-none">Formations</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact rapide -->
+      <div class="col-md-4 mb-4">
+        <h6 class="text-uppercase fw-bold mb-3">Contact</h6>
+        <p><i class="fas fa-map-marker-alt me-2"></i>Rue 14 janvier (GP1), Imm Neodeme 1ere Etage, Messadine 4013, Sousse</p>
+        <p><i class="fas fa-phone me-2"></i>+216 73 284 160</p>
+        <p><i class="fas fa-envelope me-2"></i>contact&#64;sms2i.com.tn</p>
+      </div>
+    </div>
+
+    <hr class="border-top border-light">
+
+    <div class="text-center small">
+      &copy; {{ currentYear || '2025' }} SMS2I. Tous droits réservés.
+    </div>
+  </div>
+</footer>

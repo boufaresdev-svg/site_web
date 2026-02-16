@@ -1,0 +1,16 @@
+# Docker ignore file to reduce build context size
+target/
+!target/*.jar
+.git/
+.gitignore
+README.md
+*.md
+.DS_Store
+.idea/
+.vscode/
+*.iml
+*.log
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
